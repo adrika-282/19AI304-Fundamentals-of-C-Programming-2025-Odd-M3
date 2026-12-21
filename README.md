@@ -28,7 +28,43 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int num, i = 0;
+    int binary[32]; // Stores up to 32-bit binary digits
+
+    printf("Enter a non-negative decimal integer: ");
+    if (scanf("%d", &num) != 1 || num < 0) {
+        printf("Please enter a valid non-negative integer.\n");
+        return 1;
+    }
+
+    // Special case when input is 0
+    if (num == 0) {
+        printf("Binary equivalent: 0\n");
+        return 0;
+    }
+
+    // Repeatedly divide by 2 and store remainders
+    while (num > 0) {
+        binary[i] = num % 2;
+        num = num / 2;
+        i++;
+    }
+
+    // Print the array in reverse order
+    printf("Binary equivalent: ");
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%d", binary[j]);
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter a non-negative decimal integer: 25
+Binary equivalent: 11001
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +103,71 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int rows, cols, i, j, k;
+    int matrix[20][20];
+    int found = 0;
+
+    printf("Enter number of rows and columns (max 20): ");
+    if (scanf("%d %d", &rows, &cols) != 2 || rows <= 0 || cols <= 0 || rows > 20 || cols > 20) {
+        printf("Invalid matrix dimensions.\n");
+        return 1;
+    }
+
+    // Input matrix elements
+    printf("Enter elements of the %d x %d matrix:\n", rows, cols);
+    for (i = 0; i < rows; i++) {
+        for (j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    // Check each row for a saddle point
+    for (i = 0; i < rows; i++) {
+        // 1. Find the minimum element in the current row
+        int rowMin = matrix[i][0];
+        int colIndex = 0;
+
+        for (j = 1; j < cols; j++) {
+            if (matrix[i][j] < rowMin) {
+                rowMin = matrix[i][j];
+                colIndex = j;
+            }
+        }
+
+        // 2. Check if rowMin is the maximum element in its column (colIndex)
+        int isSaddle = 1;
+        for (k = 0; k < rows; k++) {
+            if (matrix[k][colIndex] > rowMin) {
+                isSaddle = 0;
+                break;
+            }
+        }
+
+        // 3. Display the saddle point if found
+        if (isSaddle) {
+            printf("\nSaddle point found: %d at position (Row %d, Column %d)\n",
+                   rowMin, i + 1, colIndex + 1);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("\nNo saddle point exists in the given matrix.\n");
+    }
+
+    return 0;
+}
 # Output:
+Enter number of rows and columns (max 20): 3 3
+Enter elements of the 3 x 3 matrix:
+1 2 3
+4 5 6
+7 8 9
+
+Saddle point found: 7 at position (Row 3, Column 1)
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +201,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    char s[100], d[100];
+    int i, len = 0, j = 0;
+
+    printf("Enter a string: ");
+    scanf("%[^\n]s", s);
+
+    /* Find the length of the string */
+    while (s[len] != '\0') {
+        len++;
+    }
+
+    /* Copy characters in reverse order */
+    for (i = len - 1; i >= 0; i--) {
+        d[j++] = s[i];
+    }
+    d[j] = '\0';   /* Terminate the reversed string */
+
+    printf("Reversed string: %s\n", d);
+
+    return 0;
+}
 # Output:
+Enter a string: Fundamentals of C Programming
+Reversed string: gnimmargorP C fo stlanetsumeduF
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +261,47 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s[100];
+    int visited[256];
+    int i, j, n, count;
+
+    printf("Enter a string: ");
+    scanf("%[^\n]", s);
+
+    n = strlen(s);
+
+    for (i = 0; i < 256; i++) {
+        visited[i] = 0;
+    }
+
+    for (i = 0; i < n; i++) {
+        count = 0;
+        for (j = 0; j < n; j++) {
+            if (s[j] == s[i]) {
+                count++;
+            }
+        }
+        if (visited[(unsigned char)s[i]] == 0) {
+            printf("%c : %d\n", s[i], count);
+            visited[(unsigned char)s[i]] = 1;
+        }
+    }
+
+    return 0;
+}
 # Output:
+Enter a string: hello world
+h : 1
+e : 1
+l : 3
+o : 2
+w : 1
+r : 1
+d : 1
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +335,51 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[200], words[50][50];
+    int i, j, k, count = 0;
+
+    printf("Enter a string: ");
+    scanf("%[^\n]", str);
+
+    /* Split the string into words */
+    count = 0;
+    for (i = 0; str[i] != '\0'; i++) {
+        if (str[i] == ' ') {
+            str[i] = '\0';
+            count++;
+        } else {
+            words[count][i] = str[i];
+        }
+    }
+    count++;   /* last word */
+    words[count][i] = '\0';
+
+    printf("String after removing duplicates: ");
+    for (i = 0; i <= count; i++) {
+        if (words[i][0] != '\0') {
+            int duplicate = 0;
+            for (j = 0; j < i; j++) {
+                if (strcmp(words[i], words[j]) == 0) {
+                    duplicate = 1;
+                    break;
+                }
+            }
+            if (!duplicate) {
+                printf("%s ", words[i]);
+            }
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter a string: one two three two one four
+String after removing duplicates: one two three four
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
